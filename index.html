@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Testing Clipboard Read - GitHub Pages</title>
+  <title>Clipboard Read + Pop-up Alert</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -20,12 +20,12 @@
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
       text-align: center;
-      max-width: 450px;
+      max-width: 400px;
       width: 90%;
     }
-    .btn-paste {
+    .btn-alert {
       display: inline-block;
-      background-color: #007bff;
+      background-color: #28a745;
       color: white;
       padding: 12px 24px;
       text-decoration: none;
@@ -34,57 +34,44 @@
       margin-top: 15px;
       transition: background 0.3s;
     }
-    .btn-paste:hover {
-      background-color: #0056b3;
-    }
-    #result-box {
-      margin-top: 20px;
-      padding: 15px;
-      background-color: #e9ecef;
-      border-radius: 6px;
-      word-break: break-all;
-      font-size: 14px;
-      text-align: left;
+    .btn-alert:hover {
+      background-color: #218838;
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h2>Fitur Read/Paste Clipboard</h2>
-    <p>Salin teks dari mana saja, lalu klik link di bawah untuk membaca isi clipboard Anda.</p>
+    <h2>Baca Clipboard ke Pop-up</h2>
+    <p>Salin teks apa saja terlebih dahulu, lalu klik link di bawah ini.</p>
 
-    <!-- Link a href yang memicu baca clipboard -->
-    <a href="javascript:void(0)" id="btnReadClipboard" class="btn-paste">
-      📋 Tempel Teks dari Clipboard
+    <!-- Link a href pemicu pop-up -->
+    <a href="javascript:void(0)" id="btnPopUp" class="btn-alert">
+      🔔 Tampilkan Notifikasi Clipboard
     </a>
-
-    <!-- Tempat menampilkan hasil bacaan -->
-    <div id="result-box">
-      <strong>Hasil Clipboard:</strong>
-      <p id="clipText">Belum ada data yang dibaca.</p>
-    </div>
   </div>
 
   <script>
-    const btnRead = document.getElementById('btnReadClipboard');
-    const clipTextDisplay = document.getElementById('clipText');
+    const btnPopUp = document.getElementById('btnPopUp');
 
-    btnRead.addEventListener('click', async (e) => {
-      e.preventDefault(); // Mencegah navigasi default link
+    btnPopUp.addEventListener('click', async (e) => {
+      e.preventDefault();
 
       try {
-        // Membaca isi clipboard (akan memicu pop-up izin browser "Allow / Block")
+        // 1. Meminta izin & membaca isi clipboard
         const text = await navigator.clipboard.readText();
 
+        // 2. Menampilkan notifikasi pop-up (Alert Browser)
         if (text.trim() === "") {
-          clipTextDisplay.textContent = "(Clipboard kosong atau tidak berisi teks)";
+          alert("Notifikasi:\nClipboard Anda kosong!");
         } else {
-          clipTextDisplay.textContent = text;
+          alert("Notifikasi Clipboard:\n\n" + text);
         }
+
       } catch (err) {
-        clipTextDisplay.textContent = "Gagal membaca: Izin ditolak atau tidak didukung browser.";
-        console.error("Error membaca clipboard:", err);
+        // Pop-up jika izin ditolak pengguna / browser
+        alert("Peringatan:\nAkses clipboard ditolak atau tidak diizinkan.");
+        console.error("Error:", err);
       }
     });
   </script>
