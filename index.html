@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akses WhatsApp via Link A Href</title>
+  <title>Testing Clipboard Read - GitHub Pages</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #e5ddd5;
+      background-color: #f4f7f6;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -20,52 +20,74 @@
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.1);
       text-align: center;
-      max-width: 420px;
+      max-width: 450px;
       width: 90%;
     }
-    .btn-wa {
-      display: block;
-      background-color: #25d366;
+    .btn-paste {
+      display: inline-block;
+      background-color: #007bff;
       color: white;
-      padding: 12px 20px;
-      margin: 12px 0;
+      padding: 12px 24px;
       text-decoration: none;
       font-weight: bold;
-      border-radius: 8px;
-      transition: background-color 0.3s;
+      border-radius: 6px;
+      margin-top: 15px;
+      transition: background 0.3s;
     }
-    .btn-wa:hover {
-      background-color: #128c7e;
+    .btn-paste:hover {
+      background-color: #0056b3;
     }
-    .btn-group {
-      background-color: #0088cc;
-    }
-    .btn-group:hover {
-      background-color: #006699;
+    #result-box {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #e9ecef;
+      border-radius: 6px;
+      word-break: break-all;
+      font-size: 14px;
+      text-align: left;
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <h2>Akses WhatsApp via Website</h2>
-    <p>Pilih jenis interaksi WhatsApp di bawah ini:</p>
+    <h2>Fitur Read/Paste Clipboard</h2>
+    <p>Salin teks dari mana saja, lalu klik link di bawah untuk membaca isi clipboard Anda.</p>
 
-    <!-- 1. Chat Langsung ke Nomor + Pesan Otomatis -->
-    <a href="https://wa.me/6281234567890?text=Halo%20Admin,%20saya%20mau%20tanya%20produk" target="_blank" class="btn-wa">
-      💬 Chat Admin (Dengan Pesan)
+    <!-- Link a href yang memicu baca clipboard -->
+    <a href="javascript:void(0)" id="btnReadClipboard" class="btn-paste">
+      📋 Tempel Teks dari Clipboard
     </a>
 
-    <!-- 2. Share / Bagikan Halaman Website ke WhatsApp -->
-    <a href="https://api.whatsapp.com/send?text=Lihat%20website%20keren%20ini:%20https://example.com" target="_blank" class="btn-wa">
-      📲 Bagikan Halaman Ini ke WA
-    </a>
-
-    <!-- 3. Join Grup WhatsApp -->
-    <a href="https://chat.whatsapp.com/KodeUndanganGrupWA" target="_blank" class="btn-wa btn-group">
-      👥 Masuk Grup WhatsApp
-    </a>
+    <!-- Tempat menampilkan hasil bacaan -->
+    <div id="result-box">
+      <strong>Hasil Clipboard:</strong>
+      <p id="clipText">Belum ada data yang dibaca.</p>
+    </div>
   </div>
+
+  <script>
+    const btnRead = document.getElementById('btnReadClipboard');
+    const clipTextDisplay = document.getElementById('clipText');
+
+    btnRead.addEventListener('click', async (e) => {
+      e.preventDefault(); // Mencegah navigasi default link
+
+      try {
+        // Membaca isi clipboard (akan memicu pop-up izin browser "Allow / Block")
+        const text = await navigator.clipboard.readText();
+
+        if (text.trim() === "") {
+          clipTextDisplay.textContent = "(Clipboard kosong atau tidak berisi teks)";
+        } else {
+          clipTextDisplay.textContent = text;
+        }
+      } catch (err) {
+        clipTextDisplay.textContent = "Gagal membaca: Izin ditolak atau tidak didukung browser.";
+        console.error("Error membaca clipboard:", err);
+      }
+    });
+  </script>
 
 </body>
 </html>
